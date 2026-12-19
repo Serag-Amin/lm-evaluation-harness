@@ -100,11 +100,11 @@ def bleu(items):
 
 @register_aggregation("chrf")
 def chrf(items):
-    """chrF++ (project default): character n-grams + word n-grams.
+    """chrF++. FLORES tasks call this aggregation ``chrf``.
 
-    Uses sacrebleu ``corpus_chrf`` with ``word_order=2`` (chrF++), char_order=6,
-    beta=2. The harness name remains ``chrf`` so AfroBench FLORES YAMLs keep
-    working; this matches the chrF++ aggregation below.
+    word_order=2, char_order=6, beta=2. The harness name remains ``chrf`` so
+    AfroBench FLORES YAMLs keep working. Plain chrF is the same call with
+    word_order=0.
 
     Source: https://github.com/m-popovic/chrF
     Paper: https://aclanthology.org/W17-4770.pdf
