@@ -100,31 +100,29 @@ def bleu(items):
 
 @register_aggregation("chrf")
 def chrf(items):
-    """chrF is an evaluation metric for machine translation output based on
-    character n-gram precision and recall.
+    """chrF++ (project default): character n-grams + word n-grams.
 
-    Computed with sacrebleu's defaults: char_order=6, word_order=0, beta=2.
-    For chrF++ (word_order=2), use the ``chrf++`` metric instead.
+    Uses sacrebleu ``corpus_chrf`` with ``word_order=2`` (chrF++), char_order=6,
+    beta=2. The harness name remains ``chrf`` so AfroBench FLORES YAMLs keep
+    working; this matches the chrF++ aggregation below.
 
     Source: https://github.com/m-popovic/chrF
-    Paper: https://www.aclweb.org/anthology/W15-3049.pdf
+    Paper: https://aclanthology.org/W17-4770.pdf
 
     Higher is better
     """
     refs = list(zip(*items))[0]
     preds = list(zip(*items))[1]
     refs, preds = _sacreformat(refs, preds)
-    return sacrebleu.corpus_chrf(preds, refs).score
+    return sacrebleu.corpus_chrf(preds, refs, word_order=2).score
 
 
 @register_aggregation("chrf++")
 def chrfpp(items):
-    """chrF++ is chrF extended with word n-grams, for automatic evaluation of
-    machine translation output.
+    """chrF++ — same as the project ``chrf`` aggregation (word_order=2).
 
     Computed with word_order=2 and sacrebleu's remaining defaults:
-    char_order=6, beta=2. For plain chrF (word_order=0), use the ``chrf``
-    metric instead.
+    char_order=6, beta=2.
 
     Source: https://github.com/m-popovic/chrF
     Paper: https://aclanthology.org/W17-4770.pdf

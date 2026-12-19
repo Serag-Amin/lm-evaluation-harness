@@ -1,0 +1,5 @@
+dataset_name: kaz_Cyrl-eng_Latn
+doc_to_target: sentence_eng_Latn
+doc_to_text: "Translate the following sentence from Kazakh to English.\nKazakh: {{sentence_kaz_Cyrl}}\nEnglish:"
+include: flores
+task: flores_kaz_Cyrl-eng_Latn_prompt_sft

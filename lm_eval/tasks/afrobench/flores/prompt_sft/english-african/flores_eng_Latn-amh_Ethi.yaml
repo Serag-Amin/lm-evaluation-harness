@@ -1,0 +1,5 @@
+dataset_name: eng_Latn-amh_Ethi
+doc_to_target: sentence_amh_Ethi
+doc_to_text: "Translate the following sentence from English to Amharic.\nEnglish: {{sentence_eng_Latn}}\nAmharic:"
+include: flores
+task: flores_eng_Latn-amh_Ethi_prompt_sft

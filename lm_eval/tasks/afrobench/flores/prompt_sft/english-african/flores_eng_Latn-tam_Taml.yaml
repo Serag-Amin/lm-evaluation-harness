@@ -1,0 +1,5 @@
+dataset_name: eng_Latn-tam_Taml
+doc_to_target: sentence_tam_Taml
+doc_to_text: "Translate the following sentence from English to Tamil.\nEnglish: {{sentence_eng_Latn}}\nTamil:"
+include: flores
+task: flores_eng_Latn-tam_Taml_prompt_sft
